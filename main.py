@@ -100,7 +100,8 @@ class TagInputWidget(QWidget):
         
         self.tag_input = QLineEdit()
         self.tag_input.setPlaceholderText("添加标签 (回车确认)...")
-        self.tag_input.setMinimumWidth(120)
+        self.tag_input.setMinimumWidth(100)
+        self.tag_input.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.tag_input.setStyleSheet("""
             QLineEdit {
                 background-color: transparent;
@@ -114,10 +115,7 @@ class TagInputWidget(QWidget):
             }
         """)
         self.tag_input.returnPressed.connect(self._on_tag_input_enter)
-        layout.addWidget(self.tag_input)
-        
-        spacer = QSpacerItem(20, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-        layout.addItem(spacer)
+        layout.addWidget(self.tag_input, 1)
     
     def _on_tag_input_enter(self):
         tag_name = self.tag_input.text().strip().lower()
@@ -146,6 +144,7 @@ class TagInputWidget(QWidget):
         
         for tag_name in self.current_tags:
             tag_widget = TagWidget(tag_name, show_close=True)
+            tag_widget.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
             tag_widget.remove_clicked.connect(self.remove_tag)
             self.tags_container.addWidget(tag_widget)
     
@@ -634,17 +633,17 @@ class NotesListWidget(QScrollArea):
                 border: none;
             }
             QScrollBar:vertical {
-                background-color: #16213e;
+                background-color: #2a2a4a;
                 width: 8px;
                 border-radius: 4px;
             }
             QScrollBar::handle:vertical {
-                background-color: #2a2a4a;
+                background-color: #0f3460;
                 border-radius: 4px;
                 min-height: 20px;
             }
             QScrollBar::handle:vertical:hover {
-                background-color: #a0a0a0;
+                background-color: #e94560;
             }
             QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
                 height: 0px;
