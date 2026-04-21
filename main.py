@@ -756,21 +756,23 @@ class TitleBarWidget(QFrame):
         layout.addItem(spacer)
         
         hint_layout = QHBoxLayout()
-        hint_layout.setSpacing(4)
+        hint_layout.setSpacing(6)
+        hint_layout.setContentsMargins(0, 2, 0, 2)
         
         hint_text1 = QLabel("按")
         hint_text1.setStyleSheet("color: #a0a0a0; font-size: 12px;")
         hint_layout.addWidget(hint_text1)
         
         hint_key1 = QLabel("Ctrl")
+        hint_key1.setMinimumHeight(20)
         hint_key1.setStyleSheet("""
             QLabel {
                 background-color: #0f3460;
                 color: #eaeaea;
                 border: 1px solid #2a2a4a;
                 border-radius: 4px;
-                padding: 2px 6px;
-                font-size: 11px;
+                padding: 4px 8px;
+                font-size: 12px;
             }
         """)
         hint_layout.addWidget(hint_key1)
@@ -780,14 +782,15 @@ class TitleBarWidget(QFrame):
         hint_layout.addWidget(hint_plus1)
         
         hint_key2 = QLabel("Shift")
+        hint_key2.setMinimumHeight(20)
         hint_key2.setStyleSheet("""
             QLabel {
                 background-color: #0f3460;
                 color: #eaeaea;
                 border: 1px solid #2a2a4a;
                 border-radius: 4px;
-                padding: 2px 6px;
-                font-size: 11px;
+                padding: 4px 8px;
+                font-size: 12px;
             }
         """)
         hint_layout.addWidget(hint_key2)
@@ -797,14 +800,15 @@ class TitleBarWidget(QFrame):
         hint_layout.addWidget(hint_plus2)
         
         hint_key3 = QLabel("Space")
+        hint_key3.setMinimumHeight(20)
         hint_key3.setStyleSheet("""
             QLabel {
                 background-color: #0f3460;
                 color: #eaeaea;
                 border: 1px solid #2a2a4a;
                 border-radius: 4px;
-                padding: 2px 6px;
-                font-size: 11px;
+                padding: 4px 8px;
+                font-size: 12px;
             }
         """)
         hint_layout.addWidget(hint_key3)
